@@ -1,0 +1,25 @@
+{
+  "actualites": [
+    {
+      "tag": "Urgence",
+      "titre": "Réponse rapide après les inondations",
+      "texte": "Nos équipes distribuent kits d'hygiène et eau potable à plus de 40 000 familles sinistrées.",
+      "date": "2026-06-15",
+      "image": ""
+    },
+    {
+      "tag": "Éducation",
+      "titre": "200 nouvelles salles de classe temporaires",
+      "texte": "Un programme d'urgence permet à des milliers d'enfants déplacés de reprendre l'école.",
+      "date": "2026-05-28",
+      "image": ""
+    },
+    {
+      "tag": "Santé",
+      "titre": "Campagne de vaccination record",
+      "texte": "Plus de 500 000 enfants vaccinés contre la rougeole en un mois dans trois régions.",
+      "date": "2026-05-10",
+      "image": ""
+    }
+  ]
+}
