@@ -1,0 +1,31 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Après publication, Decap CMS écrit directement dans data/actualites.json
+# Netlify redéploie automatiquement le site à chaque modification.
+
+media_folder: "images/actualites"
+public_folder: "/images/actualites"
+
+collections:
+  - name: "actualites"
+    label: "Actualités"
+    label_singular: "Actualité"
+    description: "Gérer les actualités affichées sur la page d'accueil"
+    files:
+      - name: "actualites"
+        label: "Liste des actualités"
+        file: "data/actualites.json"
+        fields:
+          - name: "actualites"
+            label: "Actualités"
+            widget: "list"
+            label_singular: "Actualité"
+            summary: "{{titre}} — {{date}}"
+            fields:
+              - { name: "titre", label: "Titre", widget: "string" }
+              - { name: "tag", label: "Catégorie", widget: "select", options: ["Urgence", "Éducation", "Santé", "Protection", "Eau & assainissement"] }
+              - { name: "texte", label: "Texte (résumé court)", widget: "text" }
+              - { name: "date", label: "Date de publication", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { name: "image", label: "Image (optionnelle)", widget: "image", required: false }
