@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espoir Enfance — Pour chaque enfant, un avenir</title>
+<style>
+  :root{
+    --bleu-unicef:#1CABE2;
+    --bleu-nuit:#00376A;
+    --bleu-clair:#E6F7FC;
+    --jaune:#FFC72C;
+    --gris-texte:#374151;
+    --blanc:#FFFFFF;
+    --radius:6px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color:var(--gris-texte);
+    line-height:1.6;
+    background:var(--blanc);
+  }
+  h1,h2,h3{
+    font-weight:800;
+    color:var(--bleu-nuit);
+    line-height:1.15;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1160px;margin:0 auto;padding:0 24px;}
+
+  /* Top bar */
+  .topbar{
+    background:var(--bleu-nuit);
+    color:var(--blanc);
+    font-size:13px;
+  }
+  .topbar .container{
+    display:flex;justify-content:space-between;align-items:center;height:36px;
+  }
+  .topbar a{opacity:.85;margin-left:18px;}
+  .topbar a:hover{opacity:1;text-decoration:underline;}
+
+  /* Header */
+  header{
+    background:var(--blanc);
+    border-bottom:1px solid #e5e7eb;
+    position:sticky;top:0;z-index:50;
+  }
+  header .container{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-weight:800;font-size:22px;color:var(--bleu-nuit);
+  }
+  .logo-mark{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--bleu-unicef);
+    display:flex;align-items:center;justify-content:center;
+    color:white;font-size:18px;font-weight:800;
+  }
+  nav ul{display:flex;list-style:none;gap:32px;}
+  nav a{
+    font-weight:600;font-size:15px;color:var(--bleu-nuit);
+    padding:8px 0;border-bottom:2px solid transparent;
+    transition:border-color .2s;
+  }
+  nav a:hover{border-color:var(--bleu-unicef);}
+  .btn-donate{
+    background:var(--jaune);
+    color:var(--bleu-nuit);
+    font-weight:700;
+    padding:12px 26px;
+    border-radius:999px;
+    font-size:15px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-donate:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.15);}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(135deg, var(--bleu-unicef) 0%, #0e8cc4 55%, var(--bleu-nuit) 100%);
+    color:white;
+    padding:80px 0 100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;right:-120px;bottom:-160px;
+    width:420px;height:420px;border-radius:50%;
+    background:rgba(255,255,255,.08);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
+    position:relative;z-index:1;
+  }
+  .hero h1{
+    color:white;font-size:44px;margin-bottom:20px;
+  }
+  .hero p{font-size:18px;opacity:.92;max-width:520px;margin-bottom:32px;}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-outline{
+    border:2px solid white;color:white;padding:11px 26px;border-radius:999px;
+    font-weight:700;font-size:15px;
+  }
+  .hero-card{
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:16px;padding:28px;backdrop-filter:blur(4px);
+  }
+  .hero-card h3{color:white;font-size:16px;margin-bottom:18px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;opacity:.9;}
+  .hero-stat{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.2);}
+  .hero-stat:last-child{border-bottom:none;}
+  .hero-stat .num{font-size:26px;font-weight:800;color:var(--jaune);}
+  .hero-stat .label{font-size:13px;opacity:.85;max-width:220px;text-align:right;}
+
+  /* Impact ticker */
+  .ticker{background:var(--bleu-nuit);color:white;padding:14px 0;font-size:14px;}
+  .ticker .container{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;text-align:center;}
+  .ticker strong{color:var(--jaune);}
+
+  /* Section base */
+  section{padding:80px 0;}
+  .eyebrow{
+    color:var(--bleu-unicef);font-weight:700;font-size:13px;
+    letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;display:block;
+  }
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:32px;}
+  .section-head p{color:#6b7280;font-size:16px;margin-top:12px;}
+
+  /* Pillars / programmes */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .pillar{
+    background:var(--bleu-clair);
+    border-radius:var(--radius);
+    padding:28px 22px;
+    border-top:4px solid var(--bleu-unicef);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .pillar:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(0,55,106,.12);}
+  .pillar-icon{
+    width:48px;height:48px;border-radius:50%;background:var(--bleu-unicef);
+    color:white;display:flex;align-items:center;justify-content:center;
+    font-size:22px;margin-bottom:16px;
+  }
+  .pillar h3{font-size:18px;margin-bottom:8px;}
+  .pillar p{font-size:14px;color:#4b5563;}
+
+  /* Story split */
+  .story{background:#F9FAFB;}
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .story-media{
+    aspect-ratio:4/3;border-radius:16px;
+    background:linear-gradient(135deg, var(--bleu-unicef), var(--bleu-nuit));
+    display:flex;align-items:center;justify-content:center;color:white;font-size:15px;
+    position:relative;overflow:hidden;
+  }
+  .story-media span{position:relative;z-index:1;padding:20px;text-align:center;opacity:.9;}
+  .story-text h2{font-size:30px;margin-bottom:18px;}
+  .story-text p{color:#4b5563;margin-bottom:16px;}
+  .quote{
+    border-left:4px solid var(--bleu-unicef);
+    padding-left:18px;font-style:italic;color:var(--bleu-nuit);margin:22px 0;font-size:17px;
+  }
+
+  /* News cards */
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .news-card{border:1px solid #e5e7eb;border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s;}
+  .news-card:hover{box-shadow:0 10px 24px rgba(0,0,0,.08);}
+  .news-thumb{
+    height:160px;background:linear-gradient(135deg,#0e8cc4,var(--bleu-nuit));
+    display:flex;align-items:center;justify-content:center;color:white;font-size:13px;opacity:.9;
+  }
+  .news-body{padding:20px;}
+  .news-tag{color:var(--bleu-unicef);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;}
+  .news-body h3{font-size:17px;margin:8px 0 10px;color:var(--bleu-nuit);}
+  .news-body p{font-size:14px;color:#6b7280;}
+
+  /* Donate band */
+  .donate-band{
+    background:var(--jaune);
+    text-align:center;
+    padding:64px 0;
+  }
+  .donate-band h2{font-size:30px;margin-bottom:14px;}
+  .donate-band p{max-width:560px;margin:0 auto 28px;color:#4b3b00;}
+  .btn-dark{
+    background:var(--bleu-nuit);color:white;padding:14px 36px;border-radius:999px;
+    font-weight:700;font-size:16px;display:inline-block;
+  }
+  .btn-dark:hover{background:#00284d;}
+
+  /* Footer */
+  footer{background:var(--bleu-nuit);color:#cfe8f5;padding:56px 0 24px;font-size:14px;}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px;}
+  .footer-grid h4{color:white;font-size:15px;margin-bottom:16px;}
+  .footer-grid ul{list-style:none;}
+  .footer-grid li{margin-bottom:10px;}
+  .footer-grid a:hover{color:white;text-decoration:underline;}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.15);
+    padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:13px;opacity:.75;
+  }
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .pillars{grid-template-columns:repeat(2,1fr);}
+    .story-grid{grid-template-columns:1fr;}
+    .news-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:repeat(2,1fr);}
+    nav{display:none;}
+    .hero h1{font-size:32px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <div>Ensemble pour les droits de l'enfant</div>
+      <div>
+        <a href="#">Français</a>
+        <a href="#">Presse</a>
+        <a href="#">Nous contacter</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="logo">
+        <div class="logo-mark">EE</div>
+        Espoir Enfance
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#missions">Nos missions</a></li>
+          <li><a href="#terrain">Sur le terrain</a></li>
+          <li><a href="#actualites">Actualités</a></li>
+          <li><a href="#agir">Agir</a></li>
+        </ul>
+      </nav>
+      <a href="#don" class="btn-donate">Faire un don</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Pour chaque enfant, une chance de grandir en sécurité.</h1>
+        <p>Nous travaillons dans plus de 90 pays pour garantir à chaque enfant l'accès à l'éducation, à la santé, à l'eau potable et à la protection — quelles que soient les circonstances.</p>
+        <div class="hero-actions">
+          <a href="#don" class="btn-donate">Je fais un don</a>
+          <a href="#missions" class="btn-outline">Découvrir nos actions</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Notre impact en 2025</h3>
+        <div class="hero-stat"><div class="num">14,2 M</div><div class="label">enfants vaccinés grâce à nos programmes de santé</div></div>
+        <div class="hero-stat"><div class="num">6,8 M</div><div class="label">enfants ayant accès à l'eau potable et à l'assainissement</div></div>
+        <div class="hero-stat"><div class="num">3,1 M</div><div class="label">enfants scolarisés dans des zones de crise</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="container">
+      <div><strong>92</strong> pays d'intervention</div>
+      <div><strong>15 000+</strong> collaborateurs sur le terrain</div>
+      <div><strong>75 ans</strong> d'engagement pour l'enfance</div>
+    </div>
+  </div>
+
+  <section id="missions">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nos missions</span>
+        <h2>Quatre priorités, un seul objectif</h2>
+        <p>Chaque enfant a le droit de survivre, de s'épanouir et d'être protégé. Voici comment nous agissons au quotidien.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">✚</div>
+          <h3>Santé</h3>
+          <p>Vaccination, nutrition et soins prénatals pour réduire la mortalité infantile dans les régions les plus vulnérables.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">✎</div>
+          <h3>Éducation</h3>
+          <p>Construction d'écoles, formation d'enseignants et scolarisation d'urgence pour les enfants déplacés.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">💧</div>
+          <h3>Eau &amp; assainissement</h3>
+          <p>Accès à l'eau potable et installations sanitaires dans les communautés touchées par les crises.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🛡</div>
+          <h3>Protection</h3>
+          <p>Lutte contre le travail des enfants, les violences et les séparations familiales lors des conflits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="terrain">
+    <div class="container story-grid">
+      <div class="story-media"><span>Photo de terrain — équipe médicale mobile, région du Sahel</span></div>
+      <div class="story-text">
+        <span class="eyebrow">Sur le terrain</span>
+        <h2>Une clinique mobile pour atteindre les villages isolés</h2>
+        <p>Dans les zones rurales privées d'infrastructures de santé, nos équipes mobiles parcourent chaque semaine des centaines de kilomètres pour vacciner les enfants et suivre les femmes enceintes.</p>
+        <p class="quote">« Avant, il fallait marcher trois heures pour atteindre le centre de santé le plus proche. Aujourd'hui, l'équipe vient jusqu'à nous. » — Une mère de famille, région du Sahel</p>
+        <a href="#" class="btn-outline" style="color:var(--bleu-nuit);border-color:var(--bleu-nuit);">Lire le reportage complet</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="actualites">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Actualités</span>
+        <h2>Dernières nouvelles du terrain</h2>
+      </div>
+      <div class="news-grid" id="news-grid">
+        <p style="color:#9ca3af;">Chargement des actualités…</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Charge les actualités depuis data/actualites.json et les affiche.
+    // Ce fichier est celui que l'équipe éditoriale met à jour via /admin (Decap CMS).
+    fetch('data/actualites.json')
+      .then(r => r.json())
+      .then(data => {
+        const grid = document.getElementById('news-grid');
+        const items = (data.actualites || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        if (!items.length) {
+          grid.innerHTML = '<p style="color:#9ca3af;">Aucune actualité publiée pour le moment.</p>';
+          return;
+        }
+        grid.innerHTML = items.map(item => `
+          <div class="news-card">
+            <div class="news-thumb">${item.image ? `<img src="${item.image}" alt="${escapeHtml(item.titre)}" style="width:100%;height:100%;object-fit:cover;">` : escapeHtml(item.tag || 'Actualité')}</div>
+            <div class="news-body">
+              <span class="news-tag">${escapeHtml(item.tag || 'Actualité')}</span>
+              <h3>${escapeHtml(item.titre || '')}</h3>
+              <p>${escapeHtml(item.texte || '')}</p>
+            </div>
+          </div>
+        `).join('');
+      })
+      .catch(() => {
+        document.getElementById('news-grid').innerHTML =
+          '<p style="color:#9ca3af;">Impossible de charger les actualités (le fichier data/actualites.json doit être servi via http/https, pas ouvert directement depuis le disque).</p>';
+      });
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+  </script>
+
+  <section class="donate-band" id="don">
+    <div class="container">
+      <h2>Votre don change des vies, dès aujourd'hui</h2>
+      <p>25 € permettent de vacciner cinq enfants. 60 € financent des kits scolaires pour une classe entière. Chaque contribution compte.</p>
+      <a href="#" class="btn-dark">Faire un don maintenant</a>
+    </div>
+  </section>
+
+  <footer id="agir">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color:white;margin-bottom:14px;">
+            <div class="logo-mark">EE</div>
+            Espoir Enfance
+          </div>
+          <p style="opacity:.8;max-width:280px;">Organisation humanitaire fictive dédiée à la défense des droits de l'enfant à travers le monde. Site de démonstration.</p>
+        </div>
+        <div>
+          <h4>Agir</h4>
+          <ul>
+            <li><a href="#">Faire un don</a></li>
+            <li><a href="#">Devenir bénévole</a></li>
+            <li><a href="#">Parrainer un enfant</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>À propos</h4>
+          <ul>
+            <li><a href="#">Notre mission</a></li>
+            <li><a href="#">Rapports annuels</a></li>
+            <li><a href="#">Carrières</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suivez-nous</h4>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Espoir Enfance — site fictif à but de démonstration</div>
+        <div>Mentions légales · Confidentialité</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
